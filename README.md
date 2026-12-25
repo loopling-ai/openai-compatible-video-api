@@ -1,12 +1,12 @@
 # OpenAI-compatible video API
 
-loopling takes OpenAI's video calls, and OpenRouter's. Keep the code you have and change three lines: the address, the key and the model. It then makes video, with sound, on Seedance 2.6, 2.5 and 2.0, Kling 4.5 and 4.0, HappyWan, PixVerse V7, Gemini Omni 1.2 Flash, Muse Video 2 or MAGI-2.
+loopling takes OpenAI's video calls, OpenRouter's, and the official Seedance API's. Keep the code you have and change three lines at most: the address, the key and the model. It then makes video, with sound, on Seedance 2.6, 2.5 and 2.0, Kling 4.5 and 4.0, HappyWan, PixVerse V7, Gemini Omni 1.2 Flash, Muse Video 2 or MAGI-2.
 
-| Change | Code for OpenAI's Sora API | Code for OpenRouter |
-| --- | --- | --- |
-| Address | `https://loopling.ai/v1` as the SDK's base URL | `https://loopling.ai/v1/videos` where `https://openrouter.ai/api/v1/videos` was |
-| Key | `LOOPLING_API_KEY` where `OPENAI_API_KEY` was | `LOOPLING_API_KEY` where `OPENROUTER_API_KEY` was |
-| Model | `seedance-2.5` where `sora-2` was | `seedance-2.5` where `bytedance/seedance-2.5` was |
+| Change | Code for OpenAI's Sora API | Code for OpenRouter | Code for the Seedance API |
+| --- | --- | --- | --- |
+| Address | `https://loopling.ai/v1` as the SDK's base URL | `https://loopling.ai/v1/videos` where `https://openrouter.ai/api/v1/videos` was | `https://loopling.ai/api/v3` as the base URL |
+| Key | `LOOPLING_API_KEY` where `OPENAI_API_KEY` was | `LOOPLING_API_KEY` where `OPENROUTER_API_KEY` was | `LOOPLING_API_KEY` where yours was |
+| Model | `seedance-2.5` where `sora-2` was | `seedance-2.5` where `bytedance/seedance-2.5` was | Keep it: `seedance-2-5-260628` works |
 
 A clip on Seedance 2.5, 8 seconds at 720p with sound, costs <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=8 -->$1.43<!-- prices:end -->.
 
@@ -104,6 +104,39 @@ The same in Node: [examples/openai_sdk.mjs](examples/openai_sdk.mjs). If your pr
 | `meta/muse-video-2` | `muse-video-2` |
 
 Kling 4.5, Kling 4.0, PixVerse V7 and MAGI-2 take the same request here. None of them was in [OpenRouter's list of video models](https://openrouter.ai/api/v1/videos/models) on December 25, 2026.
+
+## From the Seedance API: two lines
+
+Code written for the official Seedance API keeps the model's name too. Change the address and the key:
+
+```bash
+curl https://loopling.ai/api/v3/contents/generations/tasks \
+  -H "Authorization: Bearer $LOOPLING_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "seedance-2-5-260628",
+    "content": [
+      {"type": "text", "text": "A paper lantern drifting over a night harbour, slow dolly in"}
+    ],
+    "resolution": "720p",
+    "ratio": "16:9",
+    "duration": 8
+  }'
+```
+
+Read the task at the same path with its `id` at the end, until `status` is `succeeded`. The clip is at `content.video_url`. As pasted: 8 seconds at 720p, <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=8 -->$1.43<!-- prices:end -->. The names it reads, with the date at the end or without:
+
+| In your code | Here |
+| --- | --- |
+| `seedance-2-6-261215` | `seedance-2.6` |
+| `seedance-2-6-flash-261215` | `seedance-2.6-flash` |
+| `seedance-2-5-260628` | `seedance-2.5` |
+| `seedance-2-5-flash-261115` | `seedance-2.5-flash` |
+| `seedance-2-0-260128` | `seedance-2.0` |
+| `seedance-2-0-fast-260128` | `seedance-2.0-fast` |
+| `seedance-2-0-mini-260615` | `seedance-2.0-mini` |
+
+What it reads and what it refuses: [Seedance format](https://loopling.ai/developers/docs/seedance-format).
 
 ## Video API pricing, per second
 
