@@ -194,7 +194,7 @@ Yes. loopling reads the same request and has Kling 4.5 and Kling 4.0, 3 to 45 an
 
 ### How much is Seedance 2.5 on OpenRouter, and here?
 
-OpenRouter lists Seedance 2.5 at $10.70 per million tokens at 720p, which is $0.2311 a second (read on December 25, 2026). Here a second at 720p costs <!-- prices:start rate model=seedance-2.5 resolution=720p -->$0.1779<!-- prices:end --> pay as you go, sound included.
+OpenRouter lists Seedance 2.5 at $10.70 per million tokens at 720p, which is $0.2311 a second (read on December 25, 2026). Here a second at 720p costs <!-- prices:start rate model=seedance-2.5 resolution=720p -->$0.1779<!-- prices:end --> pay as you go, sound included. The other models, price beside price: [OpenRouter alternative for video](https://loopling.ai/developers/docs/openrouter-alternative).
 
 ### Do I have to rewrite my prompts?
 
