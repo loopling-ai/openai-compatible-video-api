@@ -202,7 +202,7 @@ No. Send them as they are. Each model reads a prompt in its own way, so try one 
 
 ### Do apps that take OpenAI's or OpenRouter's video API work?
 
-Yes. In Open WebUI, New API and other apps, type the address `https://loopling.ai/v1` and your key. [App by app](https://loopling.ai/developers/docs/apps).
+Yes, with your key and our address. In [Open WebUI](https://loopling.ai/developers/docs/open-webui) and [LiteLLM](https://loopling.ai/developers/docs/litellm) it is `https://loopling.ai/v1`; in [New API](https://loopling.ai/developers/docs/new-api), `https://loopling.ai`, without `/v1`. [Every other app](https://loopling.ai/developers/docs/apps).
 
 ### How do I get a key?
 
