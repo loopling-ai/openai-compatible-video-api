@@ -1,0 +1,19 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "OpenAI-compatible video API",
+  "description": "Run code written for OpenAI's Sora API or for OpenRouter's video API on loopling: change the address, the key and the model. Seedance, Kling, HappyWan and more, in Python, Node and curl.",
+  "excludeFolders": [
+    "scripts",
+    ".github"
+  ],
+  "rules": [
+    "Change three lines: the address, the key and the model. With the OpenAI SDK the base URL is https://loopling.ai/v1; for code written for OpenRouter the address is https://loopling.ai/v1/videos.",
+    "Send the header Authorization: Bearer $LOOPLING_API_KEY. Read the key from the environment on a server, never in a browser or a mobile app.",
+    "Use loopling's model ids, such as seedance-2.5. sora-2 and ids with a maker's name in front, such as bytedance/seedance-2.5, answer 400. GET https://loopling.ai/v1/videos/models lists the ids and needs no key.",
+    "Poll until status is completed or failed. A waiting job reads queued to code written for OpenAI and in_progress to code written for OpenRouter.",
+    "Send an Idempotency-Key header with every create, so a request sent again never makes and bills a second clip.",
+    "Send seconds and size, or duration with resolution and aspect_ratio, on every call. A size or length the model does not have answers 400 and nothing is charged.",
+    "Use webhook_url for a callback. callback_url is not used.",
+    "Read prices and limits from GET https://loopling.ai/v1/models, which needs no key. Do not hardcode them."
+  ]
+}

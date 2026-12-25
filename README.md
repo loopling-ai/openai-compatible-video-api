@@ -1,0 +1,211 @@
+# OpenAI-compatible video API
+
+loopling takes OpenAI's video calls, and OpenRouter's. Keep the code you have and change three lines: the address, the key and the model. It then makes video, with sound, on Seedance 2.6, 2.5 and 2.0, Kling 4.5 and 4.0, HappyWan, PixVerse V7, Gemini Omni 1.2 Flash, Muse Video 2 or MAGI-2.
+
+| Change | Code for OpenAI's Sora API | Code for OpenRouter |
+| --- | --- | --- |
+| Address | `https://loopling.ai/v1` as the SDK's base URL | `https://loopling.ai/v1/videos` where `https://openrouter.ai/api/v1/videos` was |
+| Key | `LOOPLING_API_KEY` where `OPENAI_API_KEY` was | `LOOPLING_API_KEY` where `OPENROUTER_API_KEY` was |
+| Model | `seedance-2.5` where `sora-2` was | `seedance-2.5` where `bytedance/seedance-2.5` was |
+
+A clip on Seedance 2.5, 8 seconds at 720p with sound, costs <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=8 -->$1.43<!-- prices:end -->.
+
+[Get a key](https://loopling.ai/developers/keys) · [Every price](https://loopling.ai/developers/pricing) · [Every model id, as JSON](https://loopling.ai/v1/videos/models) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
+
+## From the Sora API: keep the OpenAI SDK
+
+OpenAI [shut the Sora API down](https://developers.openai.com/api/docs/deprecations) on September 24, 2026. The `openai` package still has its video calls, and they work here:
+
+```diff
++import os
+ from openai import OpenAI
+
+-client = OpenAI()
++client = OpenAI(
++    base_url="https://loopling.ai/v1",
++    api_key=os.environ["LOOPLING_API_KEY"],
++)
+
+ video = client.videos.create_and_poll(
+-    model="sora-2",
++    model="seedance-2.5",
+     prompt="A paper lantern drifting over a night harbour, slow dolly in",
+     seconds="8",
+     size="1280x720",
+ )
+ client.videos.download_content(video.id).write_to_file("lantern.mp4")
+```
+
+The whole script in Python ([examples/openai_sdk.py](examples/openai_sdk.py)):
+
+```python
+import os
+import uuid
+
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://loopling.ai/v1",  # the address
+    api_key=os.environ["LOOPLING_API_KEY"],  # the key
+)
+
+# 1. Submit, and poll every 5 seconds until it ends.
+video = client.videos.create_and_poll(
+    model="seedance-2.5",  # the model, where sora-2 was
+    prompt="A paper lantern drifting over a night harbour, slow dolly in",
+    seconds="8",
+    size="1280x720",
+    poll_interval_ms=5000,
+    # One key per clip: a request the SDK sends again never makes a second one.
+    extra_headers={"Idempotency-Key": str(uuid.uuid4())},
+)
+if video.status == "failed":
+    raise SystemExit(video.error)
+
+# 2. Download the MP4.
+client.videos.download_content(video.id).write_to_file("lantern.mp4")
+print("Saved lantern.mp4")
+```
+
+The same in Node: [examples/openai_sdk.mjs](examples/openai_sdk.mjs). If your program uses OpenAI for anything else, keep that client and make this a second one. The Python package prints a `DeprecationWarning` about Sora on each call; the calls work.
+
+## From OpenRouter: the same request
+
+```diff
+-curl https://openrouter.ai/api/v1/videos \
+-  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
++curl https://loopling.ai/v1/videos \
++  -H "Authorization: Bearer $LOOPLING_API_KEY" \
+   -H "Content-Type: application/json" \
+   -d '{
+-    "model": "bytedance/seedance-2.5",
++    "model": "seedance-2.5",
+     "prompt": "A paper lantern drifting over a night harbour, slow dolly in",
+     "duration": 5,
+     "resolution": "720p",
+     "aspect_ratio": "16:9",
+     "generate_audio": true
+   }'
+```
+
+`duration`, `resolution`, `size`, `aspect_ratio`, `frame_images`, `input_references` and `generate_audio` keep their names. Submit, poll and download: [examples/openrouter.py](examples/openrouter.py) in Python, [examples/openrouter.sh](examples/openrouter.sh) with curl.
+
+| On OpenRouter | Here |
+| --- | --- |
+| `bytedance/seedance-2.6` | `seedance-2.6` |
+| `bytedance/seedance-2.6-flash` | `seedance-2.6-flash` |
+| `bytedance/seedance-2.5` | `seedance-2.5` |
+| `bytedance/seedance-2.5-flash` | `seedance-2.5-flash` |
+| `bytedance/seedance-2.0` | `seedance-2.0` |
+| `bytedance/seedance-2.0-fast` | `seedance-2.0-fast` |
+| `bytedance/seedance-2.0-mini` | `seedance-2.0-mini` |
+| `alibaba/happywan` | `happywan` |
+| `google/gemini-omni-1.2-flash` | `omni-1.2-flash` |
+| `meta/muse-video-2` | `muse-video-2` |
+
+Kling 4.5, Kling 4.0, PixVerse V7 and MAGI-2 take the same request here. None of them was in [OpenRouter's list of video models](https://openrouter.ai/api/v1/videos/models) on December 25, 2026.
+
+## Video API pricing, per second
+
+<!-- prices:start table models=all -->
+| Model | `model` | 480p | 720p | 1080p | 2K | 4K | Length |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| PixVerse V7 | `pixverse-v7` | $0.0273 | $0.0547 | $0.1095 | $0.2053 | – | 4–60 s |
+| Gemini Omni 1.2 Flash | `omni-1.2-flash` | – | $0.0535 | $0.0802 | – | $0.1605 | 3–15 s |
+| Seedance 2.6 | `seedance-2.6` | – | $0.1945 | $0.4790 | – | $0.7783 | 4–30 s |
+| Seedance 2.6 Flash | `seedance-2.6-flash` | $0.0384 | $0.0781 | $0.1571 | – | – | 4–30 s |
+| Muse Video 2 | `muse-video-2` | – | $0.0616 | – | – | – | 4–30 s |
+| Kling 4.5 | `kling-4.5` | $0.0377 | – | $0.1516 | – | – | 3–45 s |
+| Kling 4.0 | `kling-4.0` | – | $0.1208 | $0.1809 | – | – | 4–30 s |
+| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 | $0.0582 | – | – | – | 4–15 s |
+| HappyWan | `happywan` | $0.0385 | $0.0770 | $0.1540 | – | – | 2–45 s |
+| MAGI-2 | `magi-2` | – | – | $0.0616 | – | – | 4–30 s |
+| Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 | $0.1164 | – | – | – | 4–30 s |
+| Seedance 2.5 | `seedance-2.5` | $0.0791 | $0.1779 | $0.4378 | – | $0.7035 | 4–30 s |
+| Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | – | $0.5987 | 4–15 s |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 | $0.0931 | – | – | – | 4–15 s |
+
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 25, 2026.
+<!-- prices:end -->
+
+Seedance, Kling 4.0, HappyWan, PixVerse V7 and Gemini Omni 1.2 Flash cost 23% less than the official price pay as you go, and 29% less at our lowest rate, from $5,000 of top-ups in 30 days. A clip that fails costs nothing. Credit never expires.
+
+## What your code sends, and what it gets back
+
+| Field | Here |
+| --- | --- |
+| `seconds`, `duration` | Whole seconds, inside the model's own range: the last column of the table above. |
+| `size` | `1280x720`, `720x1280`, `1920x1080`, `1080x1920` and the model's others. One it doesn't have answers `400` with those it has, and nothing is charged. |
+| `input_reference`, `frame_images` | The first frame, and with `frame_images` the last one too, on a model that has it. |
+| `status` | `queued`, `in_progress`, `completed` or `failed`. Code for OpenRouter reads `in_progress` while a job waits, never `pending`. |
+| `unsigned_urls` | The MP4, on a link that opens without a key for 7 days. The OpenAI SDK gets the file by `download_content`. |
+| `usage.cost` | What the clip cost, in US dollars. |
+| `callback_url` | Not used here. Send `webhook_url`. |
+| `Idempotency-Key` | A header: one per clip, and a request sent again returns the clip it already made. |
+
+Ids with a maker's name in front, such as `bytedance/seedance-2.5`, and `sora-2` answer `400`: that is why the model is one of the three lines.
+
+## Questions
+
+### Is there a video API that works with the OpenAI SDK?
+
+Yes. Set the SDK's base URL to `https://loopling.ai/v1`, and `client.videos.create`, `create_and_poll`, `retrieve` and `download_content` work with the `openai` package for Python and for Node. The key is a loopling key and the model is one of ours.
+
+### What can I use instead of the Sora API?
+
+Sora's API closed on September 24, 2026, and OpenAI names no one-to-one replacement. On loopling the code you wrote for it still runs. Where you used `sora-2`, start with `happywan`, <!-- prices:start rate model=happywan resolution=720p -->$0.0770<!-- prices:end --> a second at 720p with sound, 2 to 45 seconds a clip. Where you used `sora-2-pro`, start with `seedance-2.6`, up to 4K.
+
+### Is there an OpenRouter alternative for video that has Kling?
+
+Yes. loopling reads the same request and has Kling 4.5 and Kling 4.0, 3 to 45 and 4 to 30 seconds a clip. OpenRouter's list of video models had no Kling on December 25, 2026.
+
+### How much is Seedance 2.5 on OpenRouter, and here?
+
+OpenRouter lists Seedance 2.5 at $10.70 per million tokens at 720p, which is $0.2311 a second (read on December 25, 2026). Here a second at 720p costs <!-- prices:start rate model=seedance-2.5 resolution=720p -->$0.1779<!-- prices:end --> pay as you go, sound included.
+
+### Do I have to rewrite my prompts?
+
+No. Send them as they are. Each model reads a prompt in its own way, so try one clip before you move the rest.
+
+### Do apps that take OpenAI's or OpenRouter's video API work?
+
+Yes. In Open WebUI, New API and other apps, type the address `https://loopling.ai/v1` and your key. [App by app](https://loopling.ai/developers/docs/apps).
+
+### How do I get a key?
+
+Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up, from $10, and create a key. No waitlist and no contract.
+
+### Can a coding assistant move my code?
+
+Yes. Our public skill finds every Sora call in a project, says what each one was for, and moves it after your yes:
+
+```bash
+npx skills add loopling-ai/loopling-plugins --skill sora-api-migration
+```
+
+## One model at a time
+
+<!-- prices:start siblings self=none -->
+| Model | `model` | From, per second | Length | Code |
+| --- | --- | ---: | --- | --- |
+| PixVerse V7 | `pixverse-v7` | $0.0273 at 480p | 4–60 s | [pixverse-v7-api](https://github.com/loopling-ai/pixverse-v7-api) |
+| Gemini Omni 1.2 Flash | `omni-1.2-flash` | $0.0535 at 720p | 3–15 s | [Model page](https://loopling.ai/developers/models/omni-1.2-flash) |
+| Seedance 2.6 | `seedance-2.6` | $0.1945 at 720p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
+| Seedance 2.6 Flash | `seedance-2.6-flash` | $0.0384 at 480p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
+| Muse Video 2 | `muse-video-2` | $0.0616 at 720p | 4–30 s | [muse-video-2-api](https://github.com/loopling-ai/muse-video-2-api) |
+| Kling 4.5 | `kling-4.5` | $0.0377 at 480p | 3–45 s | [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api) |
+| Kling 4.0 | `kling-4.0` | $0.1208 at 720p | 4–30 s | [kling-4.0-api](https://github.com/loopling-ai/kling-4.0-api) |
+| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
+| HappyWan | `happywan` | $0.0385 at 480p | 2–45 s | [happywan-api](https://github.com/loopling-ai/happywan-api) |
+| MAGI-2 | `magi-2` | $0.0616 at 1080p | 4–30 s | [magi-2-api](https://github.com/loopling-ai/magi-2-api) |
+| Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.5 | `seedance-2.5` | $0.0791 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
+
+All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from one brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 25, 2026.
+<!-- prices:end -->
+
+---
+
+loopling is an independent API provider, not affiliated with OpenAI, OpenRouter or the models' makers.
