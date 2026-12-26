@@ -3,19 +3,21 @@
   "url": "https://context7.com/loopling-ai/openai-compatible-video-api",
   "public_key": "pk_t878KgILu3GRGvbZvLB59",
   "projectTitle": "OpenAI-compatible video API",
-  "description": "Run code written for OpenAI's Sora API or for OpenRouter's video API on loopling: change the address, the key and the model. Seedance, Kling, HappyWan and more, in Python, Node and curl.",
+  "description": "Run code written for OpenAI's Sora API, OpenRouter, Replicate, fal or the Seedance API on loopling: change the address and the key, and from Sora the model too. Seedance, Kling, HappyWan and more, in Python, Node and curl.",
   "excludeFolders": [
     "scripts",
     ".github"
   ],
   "rules": [
-    "Change three lines: the address, the key and the model. With the OpenAI SDK the base URL is https://loopling.ai/v1; for code written for OpenRouter the address is https://loopling.ai/v1/videos.",
-    "Send the header Authorization: Bearer $LOOPLING_API_KEY. Read the key from the environment on a server, never in a browser or a mobile app.",
-    "Use loopling's model ids, such as seedance-2.5. sora-2 and ids with a maker's name in front, such as bytedance/seedance-2.5, answer 400. GET https://loopling.ai/v1/videos/models lists the ids and needs no key.",
-    "Poll until status is completed or failed. A waiting job reads queued to code written for OpenAI and in_progress to code written for OpenRouter.",
-    "Send an Idempotency-Key header with every create, so a request sent again never makes and bills a second clip.",
-    "Send seconds and size, or duration with resolution and aspect_ratio, on every call. A size or length the model does not have answers 400 and nothing is charged.",
-    "Use webhook_url for a callback. callback_url is not used.",
+    "Change the address and the key. OpenAI's SDK: base URL https://loopling.ai/v1. OpenRouter: https://loopling.ai/v1/videos. Replicate's 1.x kits: base URL https://loopling.ai/v1. The Seedance API: base URL https://loopling.ai/api/v3.",
+    "fal in JavaScript: proxyUrl { url: 'https://loopling.ai/fal', when: 'always' }, with @fal-ai/client 1.10.0 or later. In Python, before the import: FAL_QUEUE_RUN_HOST=loopling.ai/fal and FAL_RUN_HOST=loopling.ai/fal/run, with fal-client 0.11.0 or later.",
+    "Read LOOPLING_API_KEY from the environment on a server, never in a browser or a mobile app. The header is Authorization: Bearer $LOOPLING_API_KEY, and Authorization: Key $LOOPLING_API_KEY at https://loopling.ai/fal.",
+    "Code for Sora changes the model: sora-2 answers 400, so send an id such as seedance-2.5. A model's name from OpenRouter, Replicate, fal or the Seedance API stays. GET https://loopling.ai/v1/videos/models lists the ids and needs no key.",
+    "Poll until the job has ended. OpenAI and OpenRouter: completed or failed. Replicate: succeeded, failed or canceled. The Seedance API: succeeded, failed or cancelled. fal: COMPLETED, with an error when the clip failed.",
+    "Give every create an Idempotency-Key header of its own, so a request sent again never makes and bills a second clip.",
+    "Send the length and the size on every call: seconds and size, or duration with resolution and aspect_ratio (ratio in the Seedance API). A length or a resolution the model does not have is refused and nothing is charged.",
+    "For a callback send webhook_url at /v1/videos: callback_url is not used there. Replicate's webhook, fal's webhook and the Seedance API's callback_url work as they are, signed by loopling.",
+    "In Replicate's kits use run(), not stream(). In fal's use subscribe(), not run() or stream(), and never upload_file() in Python: it sends the file and the key to fal.",
     "Read prices and limits from GET https://loopling.ai/v1/models, which needs no key. Do not hardcode them."
   ]
 }

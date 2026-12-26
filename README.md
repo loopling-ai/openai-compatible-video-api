@@ -1,12 +1,14 @@
 # OpenAI-compatible video API
 
-loopling takes OpenAI's video calls, OpenRouter's, and the official Seedance API's. Keep the code you have and change three lines at most: the address, the key and the model. It then makes video, with sound, on Seedance 2.6, 2.5 and 2.0, Kling 4.5 and 4.0, HappyWan, PixVerse V7, Gemini Omni 1.2 Flash, Muse Video 2 or MAGI-2.
+loopling takes video calls written for OpenAI (Sora), OpenRouter, Replicate, fal and the Seedance API. Keep the code you have: change the address and the key, and from Sora the model too. It then makes video, with sound, on Seedance 2.6, 2.5 and 2.0, Kling 4.5 and 4.0, HappyWan, PixVerse V7, Gemini Omni 1.2 Flash, Muse Video 2 or MAGI-2.
 
-| Change | Code for OpenAI's Sora API | Code for OpenRouter | Code for the Seedance API |
-| --- | --- | --- | --- |
-| Address | `https://loopling.ai/v1` as the SDK's base URL | `https://loopling.ai/v1/videos` where `https://openrouter.ai/api/v1/videos` was | `https://loopling.ai/api/v3` as the base URL |
-| Key | `LOOPLING_API_KEY` where `OPENAI_API_KEY` was | `LOOPLING_API_KEY` where `OPENROUTER_API_KEY` was | `LOOPLING_API_KEY` where yours was |
-| Model | `seedance-2.5` where `sora-2` was | `seedance-2.5` where `bytedance/seedance-2.5` was | Keep it: `seedance-2-5-260628` works |
+| Code written for | Address | Key | Model's name | Page |
+| --- | --- | --- | --- | --- |
+| OpenAI (Sora) | `https://loopling.ai/v1` as the SDK's base URL | `LOOPLING_API_KEY` where `OPENAI_API_KEY` was | `seedance-2.5` where `sora-2` was | [From Sora](docs/sora-api-alternative.md) |
+| OpenRouter | `https://loopling.ai/v1/videos` where `https://openrouter.ai/api/v1/videos` was | `LOOPLING_API_KEY` where `OPENROUTER_API_KEY` was | Keep it: `bytedance/seedance-2.5` works | [From OpenRouter](docs/openrouter-video-generation-alternative.md) |
+| Replicate | `https://loopling.ai/v1` as the kit's base URL | `LOOPLING_API_KEY` where `REPLICATE_API_TOKEN` was | Keep it: `bytedance/seedance-2.5` works | [From Replicate](docs/replicate-alternative-for-video-generation.md) |
+| fal | `https://loopling.ai/fal` as the kit's proxy URL | `LOOPLING_API_KEY` where `FAL_KEY` was | Keep it: `bytedance/seedance-2.5/text-to-video` works | [From fal](docs/fal-ai-alternative-for-video-generation.md) |
+| The Seedance API | `https://loopling.ai/api/v3` as the base URL | `LOOPLING_API_KEY` where yours was | Keep it: `seedance-2-5-260628` works | [Below](#from-the-seedance-api-two-lines) |
 
 A clip on Seedance 2.5, 8 seconds at 720p with sound, costs <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=8 -->$1.43<!-- prices:end -->.
 
@@ -36,40 +38,9 @@ OpenAI [shut the Sora API down](https://developers.openai.com/api/docs/deprecati
  client.videos.download_content(video.id).write_to_file("lantern.mp4")
 ```
 
-The whole script in Python ([examples/openai_sdk.py](examples/openai_sdk.py)):
+The whole script: [examples/openai_sdk.py](examples/openai_sdk.py) in Python, [examples/openai_sdk.mjs](examples/openai_sdk.mjs) in Node. A first frame, sizes, webhooks and the other models: [Sora API alternative](docs/sora-api-alternative.md).
 
-```python
-import os
-import uuid
-
-from openai import OpenAI
-
-client = OpenAI(
-    base_url="https://loopling.ai/v1",  # the address
-    api_key=os.environ["LOOPLING_API_KEY"],  # the key
-)
-
-# 1. Submit, and poll every 5 seconds until it ends.
-video = client.videos.create_and_poll(
-    model="seedance-2.5",  # the model, where sora-2 was
-    prompt="A paper lantern drifting over a night harbour, slow dolly in",
-    seconds="8",
-    size="1280x720",
-    poll_interval_ms=5000,
-    # One key per clip: a request the SDK sends again never makes a second one.
-    extra_headers={"Idempotency-Key": str(uuid.uuid4())},
-)
-if video.status == "failed":
-    raise SystemExit(video.error)
-
-# 2. Download the MP4.
-client.videos.download_content(video.id).write_to_file("lantern.mp4")
-print("Saved lantern.mp4")
-```
-
-The same in Node: [examples/openai_sdk.mjs](examples/openai_sdk.mjs). If your program uses OpenAI for anything else, keep that client and make this a second one. The Python package prints a `DeprecationWarning` about Sora on each call; the calls work.
-
-## From OpenRouter: the same request
+## From OpenRouter: two lines
 
 ```diff
 -curl https://openrouter.ai/api/v1/videos \
@@ -78,8 +49,7 @@ The same in Node: [examples/openai_sdk.mjs](examples/openai_sdk.mjs). If your pr
 +  -H "Authorization: Bearer $LOOPLING_API_KEY" \
    -H "Content-Type: application/json" \
    -d '{
--    "model": "bytedance/seedance-2.5",
-+    "model": "seedance-2.5",
+     "model": "bytedance/seedance-2.5",
      "prompt": "A paper lantern drifting over a night harbour, slow dolly in",
      "duration": 5,
      "resolution": "720p",
@@ -88,22 +58,33 @@ The same in Node: [examples/openai_sdk.mjs](examples/openai_sdk.mjs). If your pr
    }'
 ```
 
-`duration`, `resolution`, `size`, `aspect_ratio`, `frame_images`, `input_references` and `generate_audio` keep their names. Submit, poll and download: [examples/openrouter.py](examples/openrouter.py) in Python, [examples/openrouter.sh](examples/openrouter.sh) with curl.
+`model`, `duration`, `resolution`, `size`, `aspect_ratio`, `frame_images`, `input_references` and `generate_audio` stay as they are. Submit, poll and download: [examples/openrouter.py](examples/openrouter.py) in Python, [examples/openrouter.sh](examples/openrouter.sh) with curl. Every id it keeps, and what is different: [OpenRouter alternative for video generation](docs/openrouter-video-generation-alternative.md).
 
-| On OpenRouter | Here |
-| --- | --- |
-| `bytedance/seedance-2.6` | `seedance-2.6` |
-| `bytedance/seedance-2.6-flash` | `seedance-2.6-flash` |
-| `bytedance/seedance-2.5` | `seedance-2.5` |
-| `bytedance/seedance-2.5-flash` | `seedance-2.5-flash` |
-| `bytedance/seedance-2.0` | `seedance-2.0` |
-| `bytedance/seedance-2.0-fast` | `seedance-2.0-fast` |
-| `bytedance/seedance-2.0-mini` | `seedance-2.0-mini` |
-| `alibaba/happywan` | `happywan` |
-| `google/gemini-omni-1.2-flash` | `omni-1.2-flash` |
-| `meta/muse-video-2` | `muse-video-2` |
+## From Replicate: two lines
 
-Kling 4.5, Kling 4.0, PixVerse V7 and MAGI-2 take the same request here. None of them was in [OpenRouter's list of video models](https://openrouter.ai/api/v1/videos/models) on December 25, 2026.
+```diff
+ const replicate = new Replicate({
+-  auth: process.env.REPLICATE_API_TOKEN,
++  baseUrl: 'https://loopling.ai/v1',
++  auth: process.env.LOOPLING_API_KEY,
+ })
+ const output = await replicate.run('bytedance/seedance-2.5', { input })
+```
+
+The whole script: [examples/replicate.mjs](examples/replicate.mjs) in Node, [examples/replicate_sdk.py](examples/replicate_sdk.py) in Python. The names it keeps, webhooks and what is refused: [Replicate alternative for video generation](docs/replicate-alternative-for-video-generation.md).
+
+## From fal: two lines
+
+```diff
+ fal.config({
+-  credentials: process.env.FAL_KEY,
++  proxyUrl: { url: 'https://loopling.ai/fal', when: 'always' },
++  credentials: process.env.LOOPLING_API_KEY,
+ })
+ const { data } = await fal.subscribe('bytedance/seedance-2.5/text-to-video', { input })
+```
+
+Update the kit first: `@fal-ai/client` before 1.10.0 sends your loopling key to fal. The whole script: [examples/fal.mjs](examples/fal.mjs) in Node, [examples/fal.py](examples/fal.py) in Python. The endpoints it keeps, files and what is refused: [fal.ai alternative for video generation](docs/fal-ai-alternative-for-video-generation.md).
 
 ## From the Seedance API: two lines
 
@@ -165,10 +146,12 @@ Seedance, Kling 4.0, HappyWan, PixVerse V7 and Gemini Omni 1.2 Flash cost 23% le
 
 ## What your code sends, and what it gets back
 
+At `/v1/videos`, for code written for OpenAI or OpenRouter:
+
 | Field | Here |
 | --- | --- |
 | `seconds`, `duration` | Whole seconds, inside the model's own range: the last column of the table above. |
-| `size` | `1280x720`, `720x1280`, `1920x1080`, `1080x1920` and the model's others. One it doesn't have answers `400` with those it has, and nothing is charged. |
+| `size` | `1280x720`, `720x1280`, `1920x1080`, `1080x1920` and the model's others. One near these is made as the nearest. Any other answers `400` with the model's sizes, and nothing is charged. |
 | `input_reference`, `frame_images` | The first frame, and with `frame_images` the last one too, on a model that has it. |
 | `status` | `queued`, `in_progress`, `completed` or `failed`. Code for OpenRouter reads `in_progress` while a job waits, never `pending`. |
 | `unsigned_urls` | The MP4, on a link that opens without a key for 7 days. The OpenAI SDK gets the file by `download_content`. |
@@ -176,7 +159,7 @@ Seedance, Kling 4.0, HappyWan, PixVerse V7 and Gemini Omni 1.2 Flash cost 23% le
 | `callback_url` | Not used here. Send `webhook_url`. |
 | `Idempotency-Key` | A header: one per clip, and a request sent again returns the clip it already made. |
 
-Ids with a maker's name in front, such as `bytedance/seedance-2.5`, and `sora-2` answer `400`: that is why the model is one of the three lines.
+A model's id may have its maker's name in front, such as `bytedance/seedance-2.5`. `sora-2` is no model here, and answers `400`.
 
 ## Questions
 
@@ -241,4 +224,4 @@ All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopli
 
 ---
 
-loopling is an independent API provider, not affiliated with OpenAI, OpenRouter or the models' makers.
+loopling is an independent API provider, not affiliated with OpenAI, OpenRouter, Replicate, fal or the models' makers.

@@ -1,11 +1,11 @@
 #!/bin/bash
 # OpenRouter's video request, on loopling. Needs LOOPLING_API_KEY, curl and jq.
-# 1. Submit. The address, the key and the model are ours; the rest is as OpenRouter takes it.
+# 1. Submit. The address and the key are ours; the rest is as OpenRouter takes it.
 R=$(curl -s https://loopling.ai/v1/videos \
   -H "Authorization: Bearer $LOOPLING_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "seedance-2.5",
+    "model": "bytedance/seedance-2.5",
     "prompt": "A paper lantern drifting over a night harbour, slow dolly in",
     "duration": 5,
     "resolution": "720p",

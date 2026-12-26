@@ -13,7 +13,7 @@ res = requests.post(
     API,
     headers={**HEADERS, "Idempotency-Key": str(uuid.uuid4())},
     json={
-        "model": "seedance-2.5",  # was bytedance/seedance-2.5
+        "model": "bytedance/seedance-2.5",
         "prompt": "A paper lantern drifting over a night harbour, slow dolly in",
         "duration": 5,
         "resolution": "720p",
