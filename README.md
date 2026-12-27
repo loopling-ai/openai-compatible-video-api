@@ -139,10 +139,10 @@ What it reads and what it refuses: [Seedance format](https://loopling.ai/develop
 | Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | – | $0.5987 | 4–15 s |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0375 | $0.0810 | – | – | – | 4–15 s |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+US dollars per second of video, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
-Seedance, HappyWan, PixVerse V7 and Gemini Omni 1.2 Flash cost at least 23% less than the official price pay as you go, and 29% less from $5,000 of top-ups in 30 days. Kling 4.0 costs <!-- prices:start below model=kling-4.0 -->42%<!-- prices:end --> less and Kling 4.5 <!-- prices:start below model=kling-4.5 -->43% to 55%<!-- prices:end --> less, for every account. A clip that fails costs nothing. Credit never expires.
+Seedance, HappyWan, PixVerse V7 and Gemini Omni 1.2 Flash cost at least 23% less than the official price, Kling 4.0 <!-- prices:start below model=kling-4.0 -->42%<!-- prices:end --> less and Kling 4.5 <!-- prices:start below model=kling-4.5 -->43% to 55%<!-- prices:end --> less. A clip that fails costs nothing. Credit never expires.
 
 ## What your code sends, and what it gets back
 
@@ -177,7 +177,7 @@ Yes. loopling reads the same request and has Kling 4.5 and Kling 4.0, 3 to 45 an
 
 ### How much is Seedance 2.5 on OpenRouter, and here?
 
-OpenRouter lists Seedance 2.5 at $10.70 per million tokens at 720p, which is $0.2311 a second (read on December 25, 2026). Here a second at 720p costs <!-- prices:start rate model=seedance-2.5 resolution=720p -->$0.1745<!-- prices:end --> pay as you go, sound included. The other models, price beside price: [OpenRouter alternative for video](https://loopling.ai/developers/docs/openrouter-alternative).
+OpenRouter lists Seedance 2.5 at $10.70 per million tokens at 720p, which is $0.2311 a second (read on December 25, 2026). Here a second at 720p costs <!-- prices:start rate model=seedance-2.5 resolution=720p -->$0.1745<!-- prices:end -->, sound included. The other models, price beside price: [OpenRouter alternative for video](https://loopling.ai/developers/docs/openrouter-alternative).
 
 ### Do I have to rewrite my prompts?
 

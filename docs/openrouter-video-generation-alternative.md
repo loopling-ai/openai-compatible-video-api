@@ -111,7 +111,7 @@ It goes in `frame_images`, as on OpenRouter. A second picture, with `last_frame`
 | 10 s | $0.78 | $1.75 | $4.15 | $7.04 |
 | 15 s | $1.17 | $2.62 | $6.23 | $10.56 |
 
-Seedance 2.5, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+Seedance 2.5, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
 ## Questions

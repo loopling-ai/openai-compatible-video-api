@@ -65,7 +65,7 @@ This is [examples/openai_sdk.py](../examples/openai_sdk.py), run with `openai` 3
 | PixVerse V7 | `pixverse-v7` | $0.0270 | $0.0540 | $0.1080 | $0.2025 | – | 4–60 s |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | – | $0.0535 | $0.0802 | – | $0.1605 | 3–15 s |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+US dollars per second of video, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
 ## A picture as the first frame
@@ -108,7 +108,7 @@ At the lengths Sora had, on Seedance 2.5:
 | 16 s | $1.24 | $2.80 | $6.64 | $11.26 |
 | 20 s | $1.55 | $3.49 | $8.30 | $14.07 |
 
-Seedance 2.5, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+Seedance 2.5, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
 ## Questions
