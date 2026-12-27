@@ -10,7 +10,7 @@ loopling takes video calls written for OpenAI (Sora), OpenRouter, Replicate, fal
 | fal | `https://loopling.ai/fal` as the kit's proxy URL | `LOOPLING_API_KEY` where `FAL_KEY` was | Keep it: `bytedance/seedance-2.5/text-to-video` works | [From fal](docs/fal-ai-alternative-for-video-generation.md) |
 | The Seedance API | `https://loopling.ai/api/v3` as the base URL | `LOOPLING_API_KEY` where yours was | Keep it: `seedance-2-5-260628` works | [Below](#from-the-seedance-api-two-lines) |
 
-A clip on Seedance 2.5, 8 seconds at 720p with sound, costs <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=8 -->$1.43<!-- prices:end -->.
+A clip on Seedance 2.5, 8 seconds at 720p with sound, costs <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=8 -->$1.40<!-- prices:end -->.
 
 [Get a key](https://loopling.ai/developers/keys) · [Every price](https://loopling.ai/developers/pricing) · [Every model id, as JSON](https://loopling.ai/v1/videos/models) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
 
@@ -105,7 +105,7 @@ curl https://loopling.ai/api/v3/contents/generations/tasks \
   }'
 ```
 
-Read the task at the same path with its `id` at the end, until `status` is `succeeded`. The clip is at `content.video_url`. As pasted: 8 seconds at 720p, <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=8 -->$1.43<!-- prices:end -->. The names it reads, with the date at the end or without:
+Read the task at the same path with its `id` at the end, until `status` is `succeeded`. The clip is at `content.video_url`. As pasted: 8 seconds at 720p, <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=8 -->$1.40<!-- prices:end -->. The names it reads, with the date at the end or without:
 
 | In your code | Here |
 | --- | --- |
@@ -124,25 +124,25 @@ What it reads and what it refuses: [Seedance format](https://loopling.ai/develop
 <!-- prices:start table models=all -->
 | Model | `model` | 480p | 720p | 1080p | 2K | 4K | Length |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| PixVerse V7 | `pixverse-v7` | $0.0273 | $0.0547 | $0.1095 | $0.2053 | – | 4–60 s |
+| PixVerse V7 | `pixverse-v7` | $0.0270 | $0.0540 | $0.1080 | $0.2025 | – | 4–60 s |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | – | $0.0535 | $0.0802 | – | $0.1605 | 3–15 s |
-| Seedance 2.6 | `seedance-2.6` | – | $0.1945 | $0.4790 | – | $0.7783 | 4–30 s |
+| Seedance 2.6 | `seedance-2.6` | – | $0.1690 | $0.4790 | – | $0.7783 | 4–30 s |
 | Seedance 2.6 Flash | `seedance-2.6-flash` | $0.0384 | $0.0781 | $0.1571 | – | – | 4–30 s |
 | Muse Video 2 | `muse-video-2` | – | $0.0616 | – | – | – | 4–30 s |
 | Kling 4.5 | `kling-4.5` | $0.0377 | – | $0.1516 | – | – | 3–45 s |
-| Kling 4.0 | `kling-4.0` | – | $0.1208 | $0.1809 | – | – | 4–30 s |
+| Kling 4.0 | `kling-4.0` | – | $0.0905 | $0.1355 | – | – | 4–30 s |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 | $0.0582 | – | – | – | 4–15 s |
 | HappyWan | `happywan` | $0.0385 | $0.0770 | $0.1540 | – | – | 2–45 s |
 | MAGI-2 | `magi-2` | – | – | $0.0616 | – | – | 4–30 s |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 | $0.1164 | – | – | – | 4–30 s |
-| Seedance 2.5 | `seedance-2.5` | $0.0791 | $0.1779 | $0.4378 | – | $0.7035 | 4–30 s |
+| Seedance 2.5 | `seedance-2.5` | $0.0775 | $0.1745 | $0.4150 | – | $0.7035 | 4–30 s |
 | Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | – | $0.5987 | 4–15 s |
-| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 | $0.0931 | – | – | – | 4–15 s |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0375 | $0.0810 | – | – | – | 4–15 s |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 26, 2026.
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
-Seedance, Kling 4.0, HappyWan, PixVerse V7 and Gemini Omni 1.2 Flash cost 23% less than the official price pay as you go, and 29% less at our lowest rate, from $5,000 of top-ups in 30 days. A clip that fails costs nothing. Credit never expires.
+Seedance, HappyWan, PixVerse V7 and Gemini Omni 1.2 Flash cost at least 23% less than the official price pay as you go, and 29% less from $5,000 of top-ups in 30 days. Kling 4.0 costs <!-- prices:start below model=kling-4.0 -->42%<!-- prices:end --> less, for every account. A clip that fails costs nothing. Credit never expires.
 
 ## What your code sends, and what it gets back
 
@@ -177,7 +177,7 @@ Yes. loopling reads the same request and has Kling 4.5 and Kling 4.0, 3 to 45 an
 
 ### How much is Seedance 2.5 on OpenRouter, and here?
 
-OpenRouter lists Seedance 2.5 at $10.70 per million tokens at 720p, which is $0.2311 a second (read on December 25, 2026). Here a second at 720p costs <!-- prices:start rate model=seedance-2.5 resolution=720p -->$0.1779<!-- prices:end --> pay as you go, sound included. The other models, price beside price: [OpenRouter alternative for video](https://loopling.ai/developers/docs/openrouter-alternative).
+OpenRouter lists Seedance 2.5 at $10.70 per million tokens at 720p, which is $0.2311 a second (read on December 25, 2026). Here a second at 720p costs <!-- prices:start rate model=seedance-2.5 resolution=720p -->$0.1745<!-- prices:end --> pay as you go, sound included. The other models, price beside price: [OpenRouter alternative for video](https://loopling.ai/developers/docs/openrouter-alternative).
 
 ### Do I have to rewrite my prompts?
 
@@ -204,22 +204,22 @@ npx skills add loopling-ai/loopling-plugins --skill sora-api-migration
 <!-- prices:start siblings self=none -->
 | Model | `model` | From, per second | Length | Code |
 | --- | --- | ---: | --- | --- |
-| PixVerse V7 | `pixverse-v7` | $0.0273 at 480p | 4–60 s | [pixverse-v7-api](https://github.com/loopling-ai/pixverse-v7-api) |
+| PixVerse V7 | `pixverse-v7` | $0.0270 at 480p | 4–60 s | [pixverse-v7-api](https://github.com/loopling-ai/pixverse-v7-api) |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | $0.0535 at 720p | 3–15 s | [Model page](https://loopling.ai/developers/models/omni-1.2-flash) |
-| Seedance 2.6 | `seedance-2.6` | $0.1945 at 720p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
+| Seedance 2.6 | `seedance-2.6` | $0.1690 at 720p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
 | Seedance 2.6 Flash | `seedance-2.6-flash` | $0.0384 at 480p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
 | Muse Video 2 | `muse-video-2` | $0.0616 at 720p | 4–30 s | [muse-video-2-api](https://github.com/loopling-ai/muse-video-2-api) |
 | Kling 4.5 | `kling-4.5` | $0.0377 at 480p | 3–45 s | [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api) |
-| Kling 4.0 | `kling-4.0` | $0.1208 at 720p | 4–30 s | [kling-4.0-api](https://github.com/loopling-ai/kling-4.0-api) |
+| Kling 4.0 | `kling-4.0` | $0.0905 at 720p | 4–30 s | [kling-4.0-api](https://github.com/loopling-ai/kling-4.0-api) |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 | HappyWan | `happywan` | $0.0385 at 480p | 2–45 s | [happywan-api](https://github.com/loopling-ai/happywan-api) |
 | MAGI-2 | `magi-2` | $0.0616 at 1080p | 4–30 s | [magi-2-api](https://github.com/loopling-ai/magi-2-api) |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
-| Seedance 2.5 | `seedance-2.5` | $0.0791 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.5 | `seedance-2.5` | $0.0775 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
 | Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
-| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0375 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 
-All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 26, 2026.
+All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
 ---

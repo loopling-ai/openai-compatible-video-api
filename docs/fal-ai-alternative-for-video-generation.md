@@ -100,16 +100,16 @@ result = fal_client.subscribe(
 
 ## What a clip costs
 
-Kling 4.0 costs <!-- prices:start line model=kling-4.0 -->$0.1208 a second at 720p and $0.1809 at 1080p<!-- prices:end -->, and [every other model has its own price](../README.md#video-api-pricing-per-second). A clip on Seedance 2.5:
+Kling 4.0 costs <!-- prices:start line model=kling-4.0 -->$0.0905 a second at 720p and $0.1355 at 1080p<!-- prices:end -->, and [every other model has its own price](../README.md#video-api-pricing-per-second). A clip on Seedance 2.5:
 
 <!-- prices:start ladder model=seedance-2.5 seconds=5,10,15 -->
 | Clip | 480p | 720p | 1080p | 4K |
 | --- | ---: | ---: | ---: | ---: |
-| 5 s | $0.40 | $0.89 | $2.19 | $3.52 |
-| 10 s | $0.80 | $1.78 | $4.38 | $7.04 |
-| 15 s | $1.19 | $2.67 | $6.57 | $10.56 |
+| 5 s | $0.39 | $0.88 | $2.08 | $3.52 |
+| 10 s | $0.78 | $1.75 | $4.15 | $7.04 |
+| 15 s | $1.17 | $2.62 | $6.23 | $10.56 |
 
-Seedance 2.5, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 26, 2026.
+Seedance 2.5, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
 ## Questions

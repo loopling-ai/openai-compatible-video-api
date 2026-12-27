@@ -59,13 +59,13 @@ This is [examples/openai_sdk.py](../examples/openai_sdk.py), run with `openai` 3
 <!-- prices:start table models=seedance-2.6,seedance-2.5,kling-4.0,pixverse-v7,omni-1.2-flash -->
 | Model | `model` | 480p | 720p | 1080p | 2K | 4K | Length |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Seedance 2.6 | `seedance-2.6` | – | $0.1945 | $0.4790 | – | $0.7783 | 4–30 s |
-| Seedance 2.5 | `seedance-2.5` | $0.0791 | $0.1779 | $0.4378 | – | $0.7035 | 4–30 s |
-| Kling 4.0 | `kling-4.0` | – | $0.1208 | $0.1809 | – | – | 4–30 s |
-| PixVerse V7 | `pixverse-v7` | $0.0273 | $0.0547 | $0.1095 | $0.2053 | – | 4–60 s |
+| Seedance 2.6 | `seedance-2.6` | – | $0.1690 | $0.4790 | – | $0.7783 | 4–30 s |
+| Seedance 2.5 | `seedance-2.5` | $0.0775 | $0.1745 | $0.4150 | – | $0.7035 | 4–30 s |
+| Kling 4.0 | `kling-4.0` | – | $0.0905 | $0.1355 | – | – | 4–30 s |
+| PixVerse V7 | `pixverse-v7` | $0.0270 | $0.0540 | $0.1080 | $0.2025 | – | 4–60 s |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | – | $0.0535 | $0.0802 | – | $0.1605 | 3–15 s |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 26, 2026.
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
 ## A picture as the first frame
@@ -102,13 +102,13 @@ At the lengths Sora had, on Seedance 2.5:
 <!-- prices:start ladder model=seedance-2.5 seconds=4,8,12,16,20 -->
 | Clip | 480p | 720p | 1080p | 4K |
 | --- | ---: | ---: | ---: | ---: |
-| 4 s | $0.32 | $0.72 | $1.76 | $2.82 |
-| 8 s | $0.64 | $1.43 | $3.51 | $5.63 |
-| 12 s | $0.95 | $2.14 | $5.26 | $8.45 |
-| 16 s | $1.27 | $2.85 | $7.01 | $11.26 |
-| 20 s | $1.59 | $3.56 | $8.76 | $14.07 |
+| 4 s | $0.31 | $0.70 | $1.66 | $2.82 |
+| 8 s | $0.62 | $1.40 | $3.32 | $5.63 |
+| 12 s | $0.93 | $2.10 | $4.98 | $8.45 |
+| 16 s | $1.24 | $2.80 | $6.64 | $11.26 |
+| 20 s | $1.55 | $3.49 | $8.30 | $14.07 |
 
-Seedance 2.5, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 26, 2026.
+Seedance 2.5, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
 ## Questions
