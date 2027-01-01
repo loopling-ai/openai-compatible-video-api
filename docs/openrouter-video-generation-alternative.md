@@ -41,11 +41,14 @@ res = requests.post(
 if not res.ok:
     raise SystemExit(res.text)  # the error says which field to fix
 job = res.json()
+print("Submitted", job["id"])
 
 # 2. Poll every 5 seconds
 while job["status"] not in ("completed", "failed"):
     time.sleep(5)
     poll = requests.get(job["polling_url"], headers=HEADERS)
+    if poll.status_code >= 429:  # on a 429 or a 5xx, read again
+        continue
     poll.raise_for_status()
     job = poll.json()
 if job["status"] == "failed":
@@ -111,7 +114,7 @@ It goes in `frame_images`, as on OpenRouter. A second picture, with `last_frame`
 | 10 s | $0.78 | $1.75 | $4.15 | $7.04 |
 | 15 s | $1.17 | $2.62 | $6.23 | $10.56 |
 
-Seedance 2.5, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+Seedance 2.5, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027.
 <!-- prices:end -->
 
 ## Questions

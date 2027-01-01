@@ -1,7 +1,7 @@
 #!/bin/bash
 # OpenRouter's video request, on loopling. Needs LOOPLING_API_KEY, curl and jq.
-# 1. Submit. The address and the key are ours; the rest is as OpenRouter takes it.
-R=$(curl -s https://loopling.ai/v1/videos \
+# The address and the key are ours; the rest is as OpenRouter takes it.
+R=$(curl -sS https://loopling.ai/v1/videos \
   -H "Authorization: Bearer $LOOPLING_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -12,20 +12,21 @@ R=$(curl -s https://loopling.ai/v1/videos \
     "aspect_ratio": "16:9",
     "generate_audio": true
   }')
-URL=$(echo "$R" | jq -r '.polling_url // empty')
-[ -n "$URL" ] || echo "$R"
+URL=$(printf '%s' "$R" | jq -r '.polling_url // empty')
+echo "${URL:-$R}"
 
-# 2. Poll every 5 seconds while it is being made.
 s=${URL:+in_progress}
 while [ "$s" = in_progress ]; do
   sleep 5
-  R=$(curl -s "$URL" -H "Authorization: Bearer $LOOPLING_API_KEY")
-  s=$(echo "$R" | jq -r '.status // "failed"')
+  A=$(curl -sS -w '%{http_code}' "$URL" -H "Authorization: Bearer $LOOPLING_API_KEY")
+  case "$A" in *429|*5??) continue ;; esac
+  R=${A%???}
+  s=$(printf '%s' "$R" | jq -r '.status // "failed"')
+  s=${s:-in_progress}
 done
 
-# 3. Download the MP4 from its link, which needs no key, or say how it ended.
 if [ "$s" = completed ]; then
-  curl -fL "$(echo "$R" | jq -r '.unsigned_urls[0]')" -o lantern.mp4
+  curl -fL "$(printf '%s' "$R" | jq -r '.unsigned_urls[0]')" -o lantern.mp4
 elif [ -n "$URL" ]; then
-  echo "$R" | jq -r '.error // .'
+  printf '%s' "$R" | jq -r '.error // .'
 fi

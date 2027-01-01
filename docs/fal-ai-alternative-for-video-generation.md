@@ -109,7 +109,7 @@ Kling 4.0 costs <!-- prices:start line model=kling-4.0 -->$0.0905 a second at 72
 | 10 s | $0.78 | $1.75 | $4.15 | $7.04 |
 | 15 s | $1.17 | $2.62 | $6.23 | $10.56 |
 
-Seedance 2.5, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+Seedance 2.5, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027.
 <!-- prices:end -->
 
 ## Questions
