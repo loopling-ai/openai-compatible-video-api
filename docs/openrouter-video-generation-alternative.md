@@ -74,6 +74,7 @@ This is [examples/openrouter.py](../examples/openrouter.py). With curl and jq it
 | `bytedance/seedance-2.0-fast` | `seedance-2.0-fast` |
 | `bytedance/seedance-2.0-mini` | `seedance-2.0-mini` |
 | `alibaba/happywan` | `happywan` |
+| `alibaba/wan-3.0` | `wan-3.0` |
 | `google/gemini-omni-1.2-flash` | `omni-1.2-flash` |
 | `meta/muse-video-2` | `muse-video-2` |
 

@@ -65,6 +65,7 @@ This is [examples/replicate_sdk.py](../examples/replicate_sdk.py), run with `rep
 | `pixverse/pixverse-v7` | `pixverse-v7` |
 | `google/gemini-omni-1.2-flash` | `omni-1.2-flash` |
 | `alibaba/happywan` | `happywan` |
+| `alibaba/wan-3` | `wan-3.0` |
 
 Our other models go by their ids with any word in front, as `loopling/magi-2` does. A name we don't have answers `404` with the nearest ones, and nothing is charged.
 

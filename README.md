@@ -1,6 +1,6 @@
 # OpenAI-compatible video API
 
-loopling takes video calls written for OpenAI (Sora), OpenRouter, Replicate, fal and the Seedance API. Keep the code you have: change the address and the key, and from Sora the model too. It then makes video, with sound, on Seedance 2.6, 2.5 and 2.0, Kling 4.5 and 4.0, HappyWan, PixVerse V7, Gemini Omni 1.2 Flash, Muse Video 2 or MAGI-2.
+loopling takes video calls written for OpenAI (Sora), OpenRouter, Replicate, fal and the Seedance API. Keep the code you have: change the address and the key, and from Sora the model too. It then makes video, with sound, on Seedance 2.6, 2.5 and 2.0, Kling 4.5 and 4.0, Wan 3.0, HappyWan, PixVerse V7, Gemini Omni 1.2 Flash, Muse Video 2 or MAGI.
 
 | Code written for | Address | Key | Model's name | Page |
 | --- | --- | --- | --- | --- |
@@ -144,7 +144,7 @@ What it reads and what it refuses: [Seedance format](https://loopling.ai/develop
 US dollars per second of video, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027.
 <!-- prices:end -->
 
-Seedance, HappyWan, PixVerse V7 and Gemini Omni 1.2 Flash cost at least 23% less than the official price, Kling 4.0 <!-- prices:start below model=kling-4.0 -->42%<!-- prices:end --> less and Kling 4.5 <!-- prices:start below model=kling-4.5 -->43% to 55%<!-- prices:end --> less. A clip that fails costs nothing. Credit never expires.
+Seedance, Wan 3.0, HappyWan, PixVerse V7 and Gemini Omni 1.2 Flash cost at least 23% less than the official price, Kling 4.0 <!-- prices:start below model=kling-4.0 -->42%<!-- prices:end --> less and Kling 4.5 <!-- prices:start below model=kling-4.5 -->43% to 55%<!-- prices:end --> less. A clip that fails costs nothing. Credit never expires.
 
 ## What your code sends, and what it gets back
 
@@ -206,7 +206,7 @@ npx skills add loopling-ai/loopling-plugins --skill sora-api-migration
 <!-- prices:start siblings self=none -->
 | Model | `model` | From, per second | Length | Code |
 | --- | --- | ---: | --- | --- |
-| Wan 3.0 | `wan-3.0` | $0.0770 at 720p | 4–15 s | [Model page](https://loopling.ai/developers/models/wan-3.0) |
+| Wan 3.0 | `wan-3.0` | $0.0770 at 720p | 4–15 s | [wan-3.0-api](https://github.com/loopling-ai/wan-3.0-api) |
 | MAGI-2.5 | `magi-2.5` | $0.0770 at 1080p | 4–30 s | [Model page](https://loopling.ai/developers/models/magi-2.5) |
 | PixVerse V7 | `pixverse-v7` | $0.0270 at 480p | 4–60 s | [pixverse-v7-api](https://github.com/loopling-ai/pixverse-v7-api) |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | $0.0535 at 720p | 3–15 s | [Model page](https://loopling.ai/developers/models/omni-1.2-flash) |

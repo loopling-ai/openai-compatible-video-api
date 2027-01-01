@@ -68,6 +68,7 @@ This is [examples/fal.py](../examples/fal.py), run with `fal-client` 1.1.1. In N
 | `kling/v4` | `kling-4.0` |
 | `google/gemini-omni-flash/v1.2` | `omni-1.2-flash` |
 | `alibaba/happy-wan` | `happywan` |
+| `alibaba/wan-3.0` | `wan-3.0` |
 | `meta/muse-video-2` | `muse-video-2` |
 
 Each ends in `text-to-video`, `image-to-video` or `reference-to-video`, with `fal-ai/` in front or without it. Our own ids work there too, as in `pixverse-v7/text-to-video` and `magi-2/text-to-video`. An endpoint we don't have answers `404` with the nearest ones, and nothing is charged.
