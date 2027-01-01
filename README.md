@@ -137,10 +137,10 @@ What it reads and what it refuses: [Seedance format](https://loopling.ai/develop
 | MAGI-2 | `magi-2` | – | – | $0.0616 | – | – | 4–30 s |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 | $0.1164 | – | – | – | 4–30 s |
 | Seedance 2.5 | `seedance-2.5` | $0.0775 | $0.1745 | $0.4150 | – | $0.7035 | 4–30 s |
-| Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | – | $0.5987 | 4–15 s |
+| Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | – | $0.5980 | 4–15 s |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0375 | $0.0810 | – | – | – | 4–15 s |
 
-US dollars per second of video, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026.
+US dollars per second of video, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027.
 <!-- prices:end -->
 
 Seedance, HappyWan, PixVerse V7 and Gemini Omni 1.2 Flash cost at least 23% less than the official price, Kling 4.0 <!-- prices:start below model=kling-4.0 -->42%<!-- prices:end --> less and Kling 4.5 <!-- prices:start below model=kling-4.5 -->43% to 55%<!-- prices:end --> less. A clip that fails costs nothing. Credit never expires.
@@ -221,7 +221,7 @@ npx skills add loopling-ai/loopling-plugins --skill sora-api-migration
 | Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0375 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 
-All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026.
+All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027.
 <!-- prices:end -->
 
 ---
