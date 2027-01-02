@@ -18,15 +18,12 @@ echo "${URL:-$R}"
 s=${URL:+in_progress}
 while [ "$s" = in_progress ]; do
   sleep 5
-  A=$(curl -sS -w '%{http_code}' "$URL" -H "Authorization: Bearer $LOOPLING_API_KEY")
-  case "$A" in *429|*5??) continue ;; esac
-  R=${A%???}
-  s=$(printf '%s' "$R" | jq -r '.status // "failed"')
-  s=${s:-in_progress}
+  R=$(curl -sS -w '%{http_code}' "$URL" \
+    -H "Authorization: Bearer $LOOPLING_API_KEY") || continue
+  case "$R" in *429|*5??) continue ;; esac
+  s=$(printf '%s' "${R%???}" | jq -r '.error.message? // .error // .status')
 done
+[ -z "$URL" ] || [ "$s" = completed ] || echo "$URL ended: ${s:-$R}"
 
-if [ "$s" = completed ]; then
-  curl -fL "$(printf '%s' "$R" | jq -r '.unsigned_urls[0]')" -o lantern.mp4
-elif [ -n "$URL" ]; then
-  printf '%s' "$R" | jq -r '.error // .'
-fi
+[ "$s" = completed ] && curl -fL "$(printf '%s' "${R%???}" | jq -r '.unsigned_urls[0]')" \
+  -o lantern.mp4
